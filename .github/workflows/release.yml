@@ -39,12 +39,13 @@ jobs:
           mv build/Distinguished.app "$STAGING/"
           ln -s /Applications "$STAGING/Applications"
 
-          hdiutil create \
-            -volname "Distinguished" \
-            -srcfolder "$STAGING" \
-            -format UDZO \
-            -ov \
+          diskutil image create from \
+            --format UDZO \
+            --volumeName "Distinguished" \
+            "$STAGING" \
             build/Distinguished.dmg
+
+          test -s build/Distinguished.dmg
 
           hdiutil verify build/Distinguished.dmg
 
