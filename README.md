@@ -11,16 +11,17 @@ and other such things to make it RW.
 ## Screenshots
 ### GUI
 
-![Main window](https://github.com/user-attachments/assets/1a346a4d-0773-473c-9903-f851c5812de7)
 
-![Search window](https://github.com/user-attachments/assets/8580640b-2c45-45d1-86e5-e1b4d1ff132c)
+![Main window](https://github.com/user-attachments/assets/2397c5db-aa53-40a0-85e4-8f8082fed515)
+
+![Search window](https://github.com/user-attachments/assets/aac59007-e665-48ae-a804-954d8e3b6e3f)
 
 
 ### TUI
 
-![Main window](https://github.com/user-attachments/assets/9c30d97e-284b-4977-bf3b-08dfcf699ccb)
+![Main window](https://github.com/user-attachments/assets/96fc6540-624e-4cbe-b558-95c62e8b9645)
 
-![Search window](https://github.com/user-attachments/assets/2a6c6f27-bdb0-48fd-b66e-ea48baf13acc)
+![Search window](https://github.com/user-attachments/assets/e517a441-1360-4cfe-b2bd-b1c03e83943a)
 
 
 ## Features
