@@ -1,0 +1,49 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tui/**'
+      - 'backend/**'
+      - 'GUI/**'
+      - 'scripts/**'
+      - '.github/workflows/build.yml'
+  pull_request:
+    paths:
+      - 'tui/**'
+      - 'backend/**'
+      - 'GUI/**'
+      - 'scripts/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build
+        run: sh scripts/build-macos.sh
+
+      - name: Test
+        run: sh scripts/test.sh
+
+      # upload-artifact does not preserve file permissions, so the bundle is
+      # archived with ditto, which keeps the executables and their signatures intact.
+      - name: Archive app
+        run: ditto -c -k --keepParent build/Distinguished.app build/Distinguished.zip
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: build/Distinguished.zip
+          archive: false
+          if-no-files-found: error
