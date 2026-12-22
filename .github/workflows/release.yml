@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: xcode-27
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: sh scripts/build-macos.sh
+
+      - name: Test
+        run: sh scripts/test.sh
+
+      - name: Create DMG
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          STAGING="$(mktemp -d "$PWD/build/dmg-staging.XXXXXX")"
+          trap 'rm -rf "$STAGING"' EXIT
+
+          mv build/Distinguished.app "$STAGING/"
+          ln -s /Applications "$STAGING/Applications"
+
+          diskutil image create from \
+            --format UDZO \
+            --volumeName "Distinguished" \
+            "$STAGING" \
+            build/Distinguished.dmg
+
+          test -s build/Distinguished.dmg
+
+          hdiutil verify build/Distinguished.dmg
+
+      - name: Upload release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" build/Distinguished.dmg
