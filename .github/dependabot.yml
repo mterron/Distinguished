@@ -1,0 +1,12 @@
+version: 2
+updates:
+  - package-ecosystem: "cargo"
+    directories: 
+      - "/backend"
+      - "/tui"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "swift"
+    directory: "/GUI"
+    schedule:
+      interval: "weekly"
