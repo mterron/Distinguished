@@ -5,7 +5,7 @@ Read-only LDAP browser for macOS. The TUI *should* work on Linux and Windows too
 ![Main window](https://github.com/user-attachments/assets/97fc4cf2-a0db-4fde-8364-27b46007d1d4)
 
 
-![Search window](hhttps://github.com/user-attachments/assets/87dfc6f8-b65c-4120-b46c-f74ab416ddd2)
+![Search window](https://github.com/user-attachments/assets/87dfc6f8-b65c-4120-b46c-f74ab416ddd2)
 
 
 
